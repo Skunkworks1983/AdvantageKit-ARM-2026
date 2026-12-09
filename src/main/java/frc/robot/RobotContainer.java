@@ -7,6 +7,7 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 
 import com.pathplanner.lib.auto.AutoBuilder;
@@ -26,6 +27,7 @@ import frc.robot.commands.SendArmToPosition;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.arm.Arm;
 import frc.robot.subsystems.arm.ArmConstants;
+import frc.robot.subsystems.arm.ArmPosition;
 import frc.robot.subsystems.arm.extension.ExtensionIO;
 import frc.robot.subsystems.arm.extension.ExtensionIOSim;
 import frc.robot.subsystems.arm.extension.ExtensionIOTalonFX;
@@ -197,7 +199,7 @@ public class RobotContainer {
             new SendArmToPosition(arm, ArmConstants.ArmPositions.MAX)); // Move arm to MAX position
 
     new JoystickButton(buttonJoystick, 3)
-        .onTrue(new AutoAlignArm(arm, -10, 15)); // Move arm to MAX position
+        .onTrue(new AutoAlignArm(arm, -10, 15, new ArmPosition(Meters.of(2), Meters.of(0)))); // Move arm to autoAligned position
   }
 
   /**

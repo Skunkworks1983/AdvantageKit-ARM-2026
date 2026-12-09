@@ -11,6 +11,7 @@ import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.arm.Arm;
 import frc.robot.subsystems.arm.ArmConstants;
+import frc.robot.subsystems.arm.ArmPosition;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class AutoAlignArm extends Command {
@@ -26,14 +27,14 @@ public class AutoAlignArm extends Command {
    * @param xMeters The distance from the center of the robot to the april tag in the x direction
    * @param yMeters The distance from the center of the robot to the april tag in the y direction
    */
-  public AutoAlignArm(Arm arm, double xMeters, double yMeters) { // xMeters and yMeters should be from the camera to the april tag
+  public AutoAlignArm(Arm arm, double xMeters, double yMeters, ArmPosition goalOffsets) { // xMeters and yMeters should be from the camera to the april tag
 
     addRequirements(arm);
     this.arm = arm;
     armMath = new ArmMath();
 
-    distanceX = Meters.of(xMeters).plus(ArmConstants.offsetFromCameraX);
-    distanceY = Meters.of(yMeters).minus(ArmConstants.offsetFromCameraY); // Check signs, may need to be plus instead of minus
+    distanceX = Meters.of(xMeters).plus(ArmConstants.offsetFromCameraX).plus(goalOffsets.getXOffset());
+    distanceY = Meters.of(yMeters).minus(ArmConstants.offsetFromCameraY).plus(goalOffsets.getYOffset()); // Check signs, may need to be plus instead of minus for camera offset
   }
 
   // Called when the command is initially scheduled.

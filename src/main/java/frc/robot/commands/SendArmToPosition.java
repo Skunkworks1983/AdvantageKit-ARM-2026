@@ -17,7 +17,6 @@ public class SendArmToPosition extends Command {
     this.arm = arm;
     this.position = position;
     addRequirements(arm);
-    // Use addRequirements() here to declare subsystem dependencies.
   }
 
   // Called when the command is initially scheduled.
