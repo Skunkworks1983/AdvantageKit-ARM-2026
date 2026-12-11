@@ -18,8 +18,9 @@ import org.littletonrobotics.junction.mechanism.LoggedMechanismLigament2d;
 import org.littletonrobotics.junction.mechanism.LoggedMechanismRoot2d;
 
 /**
- * The Arm class represents the entire arm subsystem, which consists of a pivot and an extension.
- * It manages the pivot and extension subsystems, updates their states, and provides methods to control their positions.
+ * The Arm class represents the entire arm subsystem, which consists of a pivot and an extension. It
+ * manages the pivot and extension subsystems, updates their states, and provides methods to control
+ * their positions.
  */
 public class Arm extends SubsystemBase {
   Pivot pivot;
@@ -30,7 +31,9 @@ public class Arm extends SubsystemBase {
   LoggedMechanismLigament2d extensionSim;
 
   /**
-   * Constructor for the Arm class. Initializes the pivot and extension subsystems and sets up simulation visualization if in simulation mode.
+   * Constructor for the Arm class. Initializes the pivot and extension subsystems and sets up
+   * simulation visualization if in simulation mode.
+   *
    * @param pivotIO The PivotIO interface for the pivot subsystem.
    * @param extensionIO The ExtensionIO interface for the extension subsystem.
    */
@@ -77,6 +80,7 @@ public class Arm extends SubsystemBase {
 
   /**
    * Sets the position of the pivot in radians.
+   *
    * @param position The desired position of the pivot in radians.
    */
   public void setPivotPosition(Angle position) {
@@ -85,6 +89,7 @@ public class Arm extends SubsystemBase {
 
   /**
    * Sets the position of the extension in meters.
+   *
    * @param armLength The desired position of the extension in meters.
    */
   public void setExtensionPosition(Distance armLength) {

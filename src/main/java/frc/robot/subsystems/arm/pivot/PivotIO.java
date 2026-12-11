@@ -19,8 +19,9 @@ import org.littletonrobotics.junction.mechanism.LoggedMechanism2d;
  */
 public interface PivotIO {
   /**
-   * The PivotIOInputs class is a data structure that holds the input values for the pivot subsystem.
-   * It includes the position in radians, velocity in radians per second, applied voltage, and current in amps.
+   * The PivotIOInputs class is a data structure that holds the input values for the pivot
+   * subsystem. It includes the position in radians, velocity in radians per second, applied
+   * voltage, and current in amps.
    */
   @AutoLog
   public static class PivotIOInputs {
@@ -34,6 +35,7 @@ public interface PivotIO {
 
   /**
    * Gets the current position of the pivot in radians.
+   *
    * @return The current position of the pivot in radians.
    */
   public default Angle getPosition() {
@@ -42,6 +44,7 @@ public interface PivotIO {
 
   /**
    * Gets the current pose of the pivot for visualization purposes.
+   *
    * @return A LoggedMechanism2d object representing the current pose of the pivot.
    */
   public default LoggedMechanism2d getPose() {
@@ -50,6 +53,7 @@ public interface PivotIO {
 
   /**
    * Sets the position of the pivot in radians.
+   *
    * @param position The position of the pivot in radians.
    */
   public default void setPosition(Angle position) {}

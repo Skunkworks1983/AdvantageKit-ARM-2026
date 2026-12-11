@@ -232,6 +232,17 @@ public class Drive extends SubsystemBase {
     Logger.recordOutput("SwerveStates/SetpointsOptimized", setpointStates);
   }
 
+  /** Returns the current robot-relative chassis speeds. */
+  public ChassisSpeeds getRobotRelativeSpeeds() {
+    // 1. Gather the measured states (speed and angle) of your 4 modules
+    // Note: Ensure your module states are returned in the exact order
+    // they were provided to the SwerveDriveKinematics constructor.
+    SwerveModuleState[] moduleStates = getModuleStates();
+
+    // 2. Use forward kinematics to convert module states to robot-relative speeds
+    return kinematics.toChassisSpeeds(moduleStates);
+  }
+
   /** Runs the drive in a straight line with the specified drive output. */
   public void runCharacterization(double output) {
     for (int i = 0; i < 4; i++) {

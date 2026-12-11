@@ -10,15 +10,19 @@ import edu.wpi.first.units.measure.Distance;
 import frc.robot.subsystems.arm.ArmConstants;
 
 /**
- * The ExtensionIOTalonFX class implements the ExtensionIO interface and provides input/output functionality
- * for the extension subsystem using a TalonFX motor controller. It initializes the TalonFX, configures its PID settings,
- * and provides methods to update inputs and set the position of the extension.
+ * The ExtensionIOTalonFX class implements the ExtensionIO interface and provides input/output
+ * functionality for the extension subsystem using a TalonFX motor controller. It initializes the
+ * TalonFX, configures its PID settings, and provides methods to update inputs and set the position
+ * of the extension.
  */
 public class ExtensionIOTalonFX implements ExtensionIO {
 
   TalonFX extensionMotor;
 
-  /**Constructor for the ExtensionIOTalonFX class. Initializes the TalonFX motor controller and configures its PID settings. */
+  /**
+   * Constructor for the ExtensionIOTalonFX class. Initializes the TalonFX motor controller and
+   * configures its PID settings.
+   */
   public ExtensionIOTalonFX() {
     extensionMotor = new TalonFX(ArmConstants.ExtensionConstants.extensionID);
     TalonFXConfiguration extensionConfig = new TalonFXConfiguration();
@@ -28,7 +32,10 @@ public class ExtensionIOTalonFX implements ExtensionIO {
     extensionMotor.getConfigurator().apply(extensionConfig);
   }
 
-  /**Updates the inputs of the extension subsystem by reading the current state of the TalonFX motor controller. */
+  /**
+   * Updates the inputs of the extension subsystem by reading the current state of the TalonFX motor
+   * controller.
+   */
   @Override
   public void updateInputs(ExtensionIOInputs inputs) {
     inputs.velocityRotaionsPerSec = extensionMotor.getVelocity().getValue();
@@ -40,7 +47,10 @@ public class ExtensionIOTalonFX implements ExtensionIO {
     inputs.currentAmps = extensionMotor.getSupplyCurrent().getValue();
   }
 
-  /**Sets the position of the extension in meters by controlling the TalonFX motor controller using Motion Magic. */
+  /**
+   * Sets the position of the extension in meters by controlling the TalonFX motor controller using
+   * Motion Magic.
+   */
   public void setPosition(Distance length) {
     extensionMotor.setControl(
         new MotionMagicVoltage(

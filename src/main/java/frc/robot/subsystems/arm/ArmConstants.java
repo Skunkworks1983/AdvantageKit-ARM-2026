@@ -10,17 +10,21 @@ import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
 
 /**
- * The ArmConstants class contains constants related to the arm subsystem, including offsets, extension and pivot parameters,
- * and predefined arm positions. These constants are used throughout the arm subsystem for calculations and control.
+ * The ArmConstants class contains constants related to the arm subsystem, including offsets,
+ * extension and pivot parameters, and predefined arm positions. These constants are used throughout
+ * the arm subsystem for calculations and control.
  */
 public class ArmConstants {
 
-  public static final Distance offsetFromCameraX = Meters.of(0.0); // maybe center of robot, depending on if camera reports center distance or the distance from the camera
-  public static final Distance offsetFromCameraY = Meters.of(0.0); //TODO: find values
+  public static final Distance offsetFromCameraX =
+      Meters.of(
+          0.0); // maybe center of robot, depending on if camera reports center distance or the
+  // distance from the camera
+  public static final Distance offsetFromCameraY = Meters.of(0.0); // TODO: find values
 
   public static class ExtensionConstants {
     public static final int extensionID = 1;
-    public static final double Kp = 5; //TODO: tune values
+    public static final double Kp = 5; // TODO: tune values
     public static final double Ki = 0;
     public static final double Kd = 0;
 
@@ -45,13 +49,13 @@ public class ArmConstants {
     public static final int pivotBackLeft = 4;
     public static final int pivotBackRight = 5;
 
-    public static final double Kp = 5; //TODO: tune values
+    public static final double Kp = 5; // TODO: tune values
     public static final double Ki = 0;
     public static final double Kd = 0;
 
     public static final double gearRatio = 127.5;
 
-    public static final Angle DangerZoneAngleFront = Radians.of(0.5); //TODO: Find values
+    public static final Angle DangerZoneAngleFront = Radians.of(0.5); // TODO: Find values
     public static final Angle DangerZoneAngleBack = Radians.of(2.5);
 
     public static final double DangerDivisor = 1.5;

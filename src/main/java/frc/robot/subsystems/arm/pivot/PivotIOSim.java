@@ -17,9 +17,9 @@ import org.littletonrobotics.junction.mechanism.LoggedMechanismLigament2d;
 import org.littletonrobotics.junction.mechanism.LoggedMechanismRoot2d;
 
 /**
- * The PivotIOSim class implements the PivotIO interface and provides input/output functionality
- * for the pivot subsystem in a simulated environment. It uses a SingleJointedArmSim to simulate the physics of the pivot,
- * and provides methods to update inputs and set the position of the pivot.
+ * The PivotIOSim class implements the PivotIO interface and provides input/output functionality for
+ * the pivot subsystem in a simulated environment. It uses a SingleJointedArmSim to simulate the
+ * physics of the pivot, and provides methods to update inputs and set the position of the pivot.
  */
 public class PivotIOSim implements PivotIO {
 
@@ -28,7 +28,8 @@ public class PivotIOSim implements PivotIO {
   private final LoggedMechanismLigament2d arm;
 
   /**
-   * Constructor for the PivotIOSim class. Initializes the SingleJointedArmSim and sets up the mechanism visualization.
+   * Constructor for the PivotIOSim class. Initializes the SingleJointedArmSim and sets up the
+   * mechanism visualization.
    */
   public PivotIOSim() {
     sim =
@@ -48,7 +49,7 @@ public class PivotIOSim implements PivotIO {
             new LoggedMechanismLigament2d("Pivot", 0.8, 0.0, 6.0, new Color8Bit(255, 100, 0)));
   }
 
-  //Sets up the pivor controller and other necessary values for the simulation
+  // Sets up the pivor controller and other necessary values for the simulation
   private final PIDController controller =
       new PIDController(
           ArmConstants.PivotConstants.Kp,
@@ -58,7 +59,9 @@ public class PivotIOSim implements PivotIO {
   private double appliedVolts = 0.0;
 
   /**
-   * Updates the inputs of the pivot subsystem by simulating the physics of the pivot and applying control logic.
+   * Updates the inputs of the pivot subsystem by simulating the physics of the pivot and applying
+   * control logic.
+   *
    * @param inputs The PivotIOInputs object to be updated with the current state of the pivot.
    */
   @Override
@@ -81,6 +84,7 @@ public class PivotIOSim implements PivotIO {
 
   /**
    * Gets the current position of the pivot in radians.
+   *
    * @return The current position of the pivot in radians.
    */
   @Override
@@ -90,6 +94,7 @@ public class PivotIOSim implements PivotIO {
 
   /**
    * Gets the current pose of the pivot for visualization purposes.
+   *
    * @return A LoggedMechanism2d object representing the current pose of the pivot.
    */
   @Override
@@ -98,7 +103,9 @@ public class PivotIOSim implements PivotIO {
   }
 
   /**
-   * Sets the position of the pivot in radians by enabling closed-loop control using a PID controller.
+   * Sets the position of the pivot in radians by enabling closed-loop control using a PID
+   * controller.
+   *
    * @param position The desired position of the pivot in radians.
    */
   @Override

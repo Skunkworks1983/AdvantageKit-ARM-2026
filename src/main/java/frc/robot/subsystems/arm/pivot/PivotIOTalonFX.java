@@ -16,8 +16,9 @@ public class PivotIOTalonFX implements PivotIO {
   TalonFX pivotBackRight;
 
   /**
-   * Constructor for the PivotIOTalonFX class. Initializes the TalonFX motor controllers for the pivot subsystem,
-   * configures their PID settings, and sets up follower relationships between the motors.
+   * Constructor for the PivotIOTalonFX class. Initializes the TalonFX motor controllers for the
+   * pivot subsystem, configures their PID settings, and sets up follower relationships between the
+   * motors.
    */
   public PivotIOTalonFX() {
     pivotFrontLeft = new TalonFX(ArmConstants.PivotConstants.pivotFrontLeft);
@@ -49,7 +50,9 @@ public class PivotIOTalonFX implements PivotIO {
   }
 
   /**
-   * Updates the inputs of the pivot subsystem by reading the current state of the TalonFX motor controllers.
+   * Updates the inputs of the pivot subsystem by reading the current state of the TalonFX motor
+   * controllers.
+   *
    * @param inputs The PivotIOInputs object to be updated with the current state of the pivot.
    */
   @Override
@@ -63,7 +66,9 @@ public class PivotIOTalonFX implements PivotIO {
   }
 
   /**
-   * Sets the position of the pivot in radians by controlling the TalonFX motor controller using Motion Magic.
+   * Sets the position of the pivot in radians by controlling the TalonFX motor controller using
+   * Motion Magic.
+   *
    * @param position The desired position of the pivot in radians.
    */
   public void setPosition(Angle position) {

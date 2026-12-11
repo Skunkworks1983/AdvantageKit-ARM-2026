@@ -14,8 +14,9 @@ import org.littletonrobotics.junction.mechanism.LoggedMechanism2d;
 
 /**
  * The ExtensionIO interface defines the methods that must be implemented by any class that provides
- * input/output functionality for the extension subsystem. This includes methods for updating inputs,
- * getting the current pose of the extension, and getting/setting the position of the extension.
+ * input/output functionality for the extension subsystem. This includes methods for updating
+ * inputs, getting the current pose of the extension, and getting/setting the position of the
+ * extension.
  */
 public interface ExtensionIO {
   @AutoLog
