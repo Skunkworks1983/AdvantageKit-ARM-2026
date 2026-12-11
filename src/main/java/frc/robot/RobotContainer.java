@@ -18,6 +18,7 @@ import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import frc.robot.commands.AutoAlignArm;
@@ -155,13 +156,19 @@ public class RobotContainer {
                 new PIDController(2.0, 0.0, 0.0),
                 new PIDController(1.0, 0.0, 0.0),
                 new PIDController(0.2, 0.0, 0.0))
-            .withDefaultShouldFlip()
             .withTRatioBasedTranslationHandoffs(true);
 
-    Path firstStraight = new Path("Path 1");
+    Path first = new Path("Path 1");
+    Path second = new Path("Path 2");
 
-    Command firstAuto = builder.withPoseReset(drive::setPose).build(firstStraight);
-    var initialModuleDirection = firstStraight.getInitialModuleDirection();
+    firstAuto =
+        builder
+            .withPoseReset(drive::setPose)
+            .build(first)
+            .andThen(new WaitCommand(3))
+            .andThen(builder.withPoseReset(drive::setPose).build(second));
+    builder.withPoseReset(ignored -> {});
+    var initialModuleDirection = first.getInitialModuleDirection();
 
     // Configure the button bindings
     configureButtonBindings();
