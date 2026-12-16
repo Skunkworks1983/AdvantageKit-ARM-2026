@@ -7,7 +7,6 @@
 
 package frc.robot;
 
-import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 
 import edu.wpi.first.math.controller.PIDController;
@@ -16,25 +15,18 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.JoystickButton;
-import frc.robot.commands.AutoAlignArm;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.SendArmToPosition;
 import frc.robot.generated.TunerConstants;
 import frc.robot.lib.BLine.*;
-import frc.robot.subsystems.arm.Arm;
-import frc.robot.subsystems.arm.ArmConstants;
-import frc.robot.subsystems.arm.ArmPosition;
 import frc.robot.subsystems.arm.extension.ExtensionIO;
 import frc.robot.subsystems.arm.extension.ExtensionIOSim;
-import frc.robot.subsystems.arm.extension.ExtensionIOTalonFX;
 import frc.robot.subsystems.arm.pivot.PivotIO;
 import frc.robot.subsystems.arm.pivot.PivotIOSim;
-import frc.robot.subsystems.arm.pivot.PivotIOTalonFX;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIOPigeon2;
@@ -51,7 +43,8 @@ import frc.robot.subsystems.drive.ModuleIOTalonFX;
 public class RobotContainer {
   // Subsystems
   private final Drive drive;
-  private final Arm arm;
+  Field2d field = new Field2d();
+  // private final Arm arm;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -76,7 +69,7 @@ public class RobotContainer {
                 new ModuleIOTalonFX(TunerConstants.BackLeft),
                 new ModuleIOTalonFX(TunerConstants.BackRight));
 
-        arm = new Arm(new PivotIOTalonFX(), new ExtensionIOTalonFX());
+        // arm = new Arm(new PivotIOTalonFX(), new ExtensionIOTalonFX());
 
         // The ModuleIOTalonFXS implementation provides an example implementation for
         // TalonFXS controller connected to a CANdi with a PWM encoder. The
@@ -109,7 +102,7 @@ public class RobotContainer {
 
         PivotIO pivotIO = new PivotIOSim();
         ExtensionIO extensionIO = new ExtensionIOSim(() -> pivotIO.getPosition().in(Radians));
-        arm = new Arm(pivotIO, extensionIO);
+        // arm = new Arm(pivotIO, extensionIO);
 
         break;
 
@@ -123,7 +116,7 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {});
 
-        arm = new Arm(new PivotIO() {}, new ExtensionIO() {});
+        // arm = new Arm(new PivotIO() {}, new ExtensionIO() {});
 
         break;
     }
@@ -165,8 +158,12 @@ public class RobotContainer {
         builder
             .withPoseReset(drive::setPose)
             .build(first)
-            .andThen(new WaitCommand(3))
+            // .andThen(new WaitCommand(3))
             .andThen(builder.withPoseReset(drive::setPose).build(second));
+
+    BLineField.drawPath(field, "ScoreOne", first);
+    BLineField.drawPath(field, "ScoreTwo", second);
+    SmartDashboard.putData("Field", field);
     builder.withPoseReset(ignored -> {});
     var initialModuleDirection = first.getInitialModuleDirection();
 
@@ -213,22 +210,24 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
 
-    new JoystickButton(buttonJoystick, 1)
-        .onTrue(
-            new SendArmToPosition(
-                arm, ArmConstants.ArmPositions.STOW)); // Move arm to stow position
+    // new JoystickButton(buttonJoystick, 1)
+    //     .onTrue(
+    //         new SendArmToPosition(
+    //             arm, ArmConstants.ArmPositions.STOW)); // Move arm to stow position
 
-    new JoystickButton(buttonJoystick, 2)
-        .onTrue(
-            new SendArmToPosition(arm, ArmConstants.ArmPositions.MAX)); // Move arm to MAX position
+    // new JoystickButton(buttonJoystick, 2)
+    //     .onTrue(
+    //         new SendArmToPosition(arm, ArmConstants.ArmPositions.MAX)); // Move arm to MAX
+    // position
 
-    new JoystickButton(buttonJoystick, 3)
-        .onTrue(
-            new AutoAlignArm(
-                arm,
-                -10,
-                15,
-                new ArmPosition(Meters.of(2), Meters.of(0)))); // Move arm to autoAligned position
+    // new JoystickButton(buttonJoystick, 3)
+    //     .onTrue(
+    //         new AutoAlignArm(
+    //             arm,
+    //             -10,
+    //             15,
+    //             new ArmPosition(Meters.of(2), Meters.of(0)))); // Move arm to autoAligned
+    // position
   }
 
   /**
@@ -238,5 +237,9 @@ public class RobotContainer {
    */
   public Command getAutonomousCommand() {
     return firstAuto;
+  }
+
+  public void setPathPeriodic() {
+    field.setRobotPose(drive.getPose());
   }
 }
